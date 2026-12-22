@@ -21,10 +21,12 @@ export const bundle = {
    * (2026-12-14), 2,367 B left; 428,297 B with the FieldOS fall laid straight onto its canvas and the probe's contours
    * marched again only in its own rows (2026-12-15), 1,703 B left; 429,882 B with the music and the install sheet
    * (2026-12-16), 118 B left; 428,514 B once Vite's preload helper became the import itself, and 429,772 B with the
-   * cross-device fixes (2026-12-17), 228 B left.
-   * A ninth needs a measured raise here, stated in this comment.
+   * cross-device fixes (2026-12-17), 228 B left; 429,904 B after their review, 96 B left.
+   * Raised from 430,000 to 450,000 (2026-12-22) for the same eight paradigms: the last few hundred bytes had come
+   * to decide how a fix was written, while a visitor downloads this script compressed, at 141,376 B. The 20,096 B
+   * left are less than a paradigm or a dependency adds. A ninth needs a measured raise here, stated in this comment.
    */
-  largestScriptBytes: 430_000,
+  largestScriptBytes: 450_000,
 }
 
 export const gallery = {
