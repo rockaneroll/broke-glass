@@ -9,13 +9,30 @@ on:
 permissions:
   contents: read
 
+# A pull request's newer push replaces the run of its older one. A run on main is never cut short: it deploys.
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Every gate in the README runs here. Nothing is built for Pages, let alone deployed, until all pass.
+  # A commit that main is fast-forwarded to has passed every gate on its pull request already, as the same tree:
+  # main then only builds and deploys it. Anything else pushed to main is tested first.
+  tested:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      already: ${{ steps.find.outputs.already }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "already=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --event pull_request --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq length || echo 0)" >> "$GITHUB_OUTPUT"
+  # The gates. Nothing is built for Pages, let alone deployed, until they pass here or have passed on the pull request.
   test:
+    needs: tested
+    if: ${{ !cancelled() && needs.tested.outputs.already != '1' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -36,14 +53,19 @@ jobs:
         run: npm run check:bundle
       - name: Install Chromium for the release suite
         run: npx playwright install --with-deps chromium
-      - name: Browser release suite on the dev server
-        run: npm run test:e2e
+      # What is deployed is what is tested. The same suite on the dev server, where development-only warnings
+      # fail it too, is `npm test` on a contributor's machine.
       - name: Browser release suite on the production bundle
         run: npm run test:e2e
         env:
           PLAYWRIGHT_PREVIEW: '1'
-      - name: Performance budgets on the production bundle
-        run: npm run test:perf
+      # Measured where canvases are drawn on the CPU, on runners of uneven speed: every run reports its numbers
+      # and warns when a budget is passed, but is not failed by it. `npm run test:perf` itself still fails.
+      - name: Performance on the production bundle, reported against its budgets
+        shell: bash
+        run: |
+          npm run test:perf | tee perf.log || echo '::warning title=Performance budget::A performance test failed or passed its budget in tests/perf-budgets.mjs on this runner. The numbers are in the job summary.'
+          { echo '### Performance on the production bundle'; echo '```'; grep -E '[0-9] long tasks|rAF median [0-9]' perf.log | sed -E 's/^[^a-z]*//' || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
@@ -57,8 +79,8 @@ jobs:
           path: test-results
           if-no-files-found: ignore
   build:
-    if: github.event_name != 'pull_request'
-    needs: test
+    needs: [tested, test]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && (needs.test.result == 'success' || (needs.test.result == 'skipped' && needs.tested.outputs.already == '1')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -79,8 +101,8 @@ jobs:
         with:
           path: dist
   deploy:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
