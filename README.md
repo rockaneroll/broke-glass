@@ -14,6 +14,10 @@
   <a href="LICENSE"><img src="docs/badge-license.svg" height="26" alt="MIT license"></a>
 </p>
 
+<p align="center">
+  <a href="https://rockaneroll.github.io/broke-glass/"><img src="docs/lab-reel.gif" width="100%" alt="The lab in use. A plate flies from the index to the device and develops into its paradigm; a tool opens in its own geometry; the view moves from one paradigm to the next through the bare core; Escape screens the plate back onto the index."></a>
+</p>
+
 ## Why we broke the glass
 
 I dropped my glass. Let's move on.
@@ -203,6 +207,7 @@ npm run posters       # docs/*.svg and public/og-preview.svg, light and dark
 npm run og            # posters, then public/og-preview.png rasterized from the SVG
 npm run icons         # public/apple-touch-icon.png and the manifest's icons, rasterized from public/favicon.svg
 npm run screens -- <dir>   # 2× PNGs: index, eight focus views, a phone's index and specimen, each paradigm at rest and under load
+npm run reel          # docs/lab-reel.gif: the lab in use, recorded frame by frame from the running app (needs ffmpeg)
 ```
 
 The index capture above is `00-gallery-overview@2x.png` from `npm run screens`. The social tags point at the PNG. Crawlers do not render SVG.

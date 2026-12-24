@@ -36,7 +36,8 @@
     "posters": "node scripts/posters.mjs",
     "screens": "node scripts/screens.mjs",
     "og": "node scripts/posters.mjs && node scripts/og-preview.mjs",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "reel": "node scripts/reel.mjs"
   },
   "engines": {
     "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
