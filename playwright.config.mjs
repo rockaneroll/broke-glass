@@ -14,7 +14,9 @@ export default defineConfig({
   testMatch: perf ? 'perf.spec.mjs' : undefined,
   // A `test.only` left in would run alone and pass: on CI it fails the run instead.
   forbidOnly: !!process.env.CI,
-  fullyParallel: false,
+  // Every test opens its own page and shares nothing with the next, so the tests of one file run side by side.
+  // The performance budgets time frames, and are measured one at a time.
+  fullyParallel: !perf,
   use: {
     baseURL: process.env.SHOWCASE_URL || origin,
     viewport: { width: 1440, height: 980 },
