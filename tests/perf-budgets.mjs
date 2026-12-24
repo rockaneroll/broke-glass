@@ -10,9 +10,9 @@
  * then widened so the first week cannot be flaky. Frame metrics are the median of several runs.
  * Start wide, tighten once CI history shows the spread.
  *
- * `npm run test:perf` fails on any timing budget. CI runs it too, but only reports the numbers and warns
- * when a budget is passed: its browser draws canvases on the CPU, on runners of uneven speed, so a run there
- * says little about a phone. The byte budgets fail CI as they fail here.
+ * `npm run test:perf` fails on any timing budget. CI runs it only when its workflow is started by hand, and
+ * then only reports the numbers and warns when a budget is passed: its browser draws canvases on the CPU, on
+ * runners of uneven speed, so a run there says little about a phone. The byte budgets fail CI as they fail here.
  */
 
 export const bundle = {

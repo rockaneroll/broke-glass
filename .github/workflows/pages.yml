@@ -59,9 +59,12 @@ jobs:
         run: npm run test:e2e
         env:
           PLAYWRIGHT_PREVIEW: '1'
-      # Measured where canvases are drawn on the CPU, on runners of uneven speed: every run reports its numbers
-      # and warns when a budget is passed, but is not failed by it. `npm run test:perf` itself still fails.
+      # Only when the workflow is run by hand (Actions, Run workflow, on any branch): a pull request and a push
+      # do not wait for it. Measured where canvases are drawn on the CPU, on runners of uneven speed, so the run
+      # reports its numbers and warns when a budget is passed, but is not failed by it. `npm run test:perf`
+      # itself still fails.
       - name: Performance on the production bundle, reported against its budgets
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           npm run test:perf | tee perf.log || echo '::warning title=Performance budget::A performance test failed or passed its budget in tests/perf-budgets.mjs on this runner. The numbers are in the job summary.'
