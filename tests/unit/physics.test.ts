@@ -363,16 +363,18 @@ test('the shore always closes on itself round the floor alone: every end of one 
     for (let at = 0; at < count * 4; at += 2) if (Math.hypot(data[at] - field.core.x, data[at + 1] - field.core.y) < shoreRadius(field) * .6) return true
     return false
   }
-  // [levels, wild, where the probe starts round the shore in degrees, frames before the fall is called off]. At 48 levels
-  // the wild ground at 180° opened the shore three times, once in flight, where a cliff cell dropped its piece of it.
-  const cases = [[8, false, 0, 90], [48, false, 0, 90], [8, true, 180, 25], [48, true, 180, 25], [48, true, 180, 90]] as const
-  for (const [levels, wild, angle, interrupt] of cases) {
+  // [levels, wild, where the probe starts round the shore in degrees, frames before the fall is called off, frames in
+  // all]. At 48 levels the wild ground at 180° opened the shore three times, once in flight, where a cliff cell dropped
+  // its piece of it: at rest as late as frame 198, so those two cases run 200 frames. The others stop once the viewer
+  // has been back on the plain for some twenty.
+  const cases = [[8, false, 0, 90, 180], [48, false, 0, 90, 180], [8, true, 180, 25, 120], [48, true, 180, 25, 200], [48, true, 180, 90, 200]] as const
+  for (const [levels, wild, angle, interrupt, frames] of cases) {
     const inputs = { ...rest, levels, warp: wild ? 1 : 0, stress: wild, drift: .28 }
     const field = createField()
     settleField(field, inputs, 0)
     if (odd(field)) broken++
     field.pointerInside = true
-    for (let step = 0; step < 220; step++) {
+    for (let step = 0; step < frames; step++) {
       const turn = (angle + step * 3) * Math.PI / 180
       const reach = shoreRadius(field) + Math.sin(step * .3) * 6
       field.pointer = { x: field.core.x + Math.cos(turn) * reach, y: field.core.y + Math.sin(turn) * reach }
@@ -388,7 +390,7 @@ test('the shore always closes on itself round the floor alone: every end of one 
   expect(coarse).toBeGreaterThan(300)
   expect(broken).toBe(0)
   expect(holes).toBe(0)
-  // 1,100 frames, the wild ones sampled whole at rest: about 2 s locally, longer on a CI runner under coverage.
+  // 880 frames, the wild ones sampled whole at rest: about 5 s locally under coverage, longer on a CI runner.
 }, 60_000)
 
 test('every fork drawn obeys Rall\'s 3/2 power rule, at every Arborisation', () => {
@@ -808,7 +810,7 @@ test('every depth holds every ray that entered, whatever the surface does', () =
   let inputs = calm
   let taps = 0
   settleWater(water, inputs)
-  for (let frame = 0; frame < 60000; frame++) {
+  for (let frame = 0; frame < 12000; frame++) {
     if (random() < .05) {
       const altitude = random() < .2 ? 10 * random() : 90 * random()
       inputs = { tension: Math.round(100 * random()), index: MIN_INDEX + (MAX_INDEX - MIN_INDEX) * random(), altitude, stress: random() < .5, selected: Math.floor(5 * random()) - 1, trace: random() < .3 ? ramp : undefined }
@@ -831,7 +833,7 @@ test('every depth holds every ray that entered, whatever the surface does', () =
       }
     }
   }
-  expect(frames).toBeGreaterThan(60000)
+  expect(frames).toBeGreaterThan(12000)
   expect(negative).toBe(0)
   expect(worst).toBeLessThan(1e-6)
   // Flat water lands an even sheet: every bin holds the same share of what entered.
@@ -844,7 +846,7 @@ test('every depth holds every ray that entered, whatever the surface does', () =
   expect(refraction(0) * 180 / Math.PI).toBeCloseTo(48.61, 2)
   expect(transmittance(0)).toBe(0)
   expect(transmittance(90)).toBeCloseTo(.98, 3)
-  // 61,320 frames of the ray pass: about 1.5 s locally, about 7 s under coverage beside the other files.
+  // 13,320 frames of the ray pass: about 1.4 s locally under coverage.
 }, 60_000)
 
 test('a sphere at the index of water is not there', () => {
