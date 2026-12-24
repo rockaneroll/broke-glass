@@ -27,7 +27,7 @@ const unscripted = `
     `
 
 export default defineConfig(({ mode }) => {
-  const { VITE_SITE_URL: site } = loadEnv(mode, '.', 'VITE_')
+  const { VITE_SITE_URL: site, VITE_GOOGLE_SITE_VERIFICATION: owner } = loadEnv(mode, '.', 'VITE_')
   const home = site?.replace(/\/?$/, '/')
   return {
     base: './',
@@ -70,7 +70,8 @@ export default defineConfig(({ mode }) => {
       {
         // For readers and crawlers that take the document as it is served: the plates in words, and, where the
         // build knows its address, that address as the canonical one, what the page is in schema.org's terms,
-        // and a sitemap of its one page to hand to a search engine.
+        // and a sitemap of its one page to hand to a search engine. Where the build is given the token a search
+        // console issued to the site's owner, the page carries it, which is how that console knows the owner.
         name: 'static-document',
         transformIndexHtml() {
           const described = {
@@ -88,6 +89,7 @@ export default defineConfig(({ mode }) => {
               { tag: 'link', attrs: { rel: 'canonical', href: home }, injectTo: 'head' as const },
               { tag: 'script', attrs: { type: 'application/ld+json' }, children: JSON.stringify(described), injectTo: 'head' as const },
             ] : [],
+            ...owner ? [{ tag: 'meta', attrs: { name: 'google-site-verification', content: owner }, injectTo: 'head' as const }] : [],
           ]
         },
         generateBundle() {
