@@ -101,6 +101,7 @@ jobs:
         env:
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
           VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          VITE_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
