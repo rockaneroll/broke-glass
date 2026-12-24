@@ -87,6 +87,8 @@ The lab inside is called Next-Era Y3K. Open it and pick a plate.
 
 A paradigm is one folder, two registry entries and its rows in this README. The showcase chrome is not edited.
 
+Smaller ways in, from a report off your own phone to a first fix, are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 **File contract**
 
 ```text

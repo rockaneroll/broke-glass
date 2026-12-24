@@ -1,0 +1,33 @@
+name: Something looks or works wrong
+description: A plate drawn wrong, a control that does not respond, a stutter, a tool that cannot be reached.
+labels: [bug]
+body:
+  - type: textarea
+    id: seen
+    attributes:
+      label: What you saw
+      description: And what you expected instead. A screenshot or a short recording helps more than a description.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it again
+      placeholder: |
+        1. Open the lab and press 5
+        2. Open Telemetry
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      placeholder: The index · a plate, by its number or name · fullscreen · installed as an app
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15, iOS 18.2, Safari · or · Pixel 8, Chrome 131 · or · MacBook Air M2, Firefox 133
+    validations:
+      required: true

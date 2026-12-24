@@ -1,0 +1,16 @@
+name: An idea or an improvement
+description: Something the lab should do, or do better. For a whole new paradigm, start in Discussions.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What and why
+      description: What should change, and what it would give someone using the lab.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where it would live
+      description: A paradigm, the index, the lab's controls, the tests, the README. Leave empty if you do not know.

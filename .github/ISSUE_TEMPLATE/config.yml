@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Propose a paradigm, or ask a question
+    url: https://github.com/rockaneroll/broke-glass/discussions
+    about: Slot 09 is open. Sketches, references and questions go to Discussions.
+  - name: The live lab
+    url: https://rockaneroll.github.io/broke-glass/
+    about: Try it before you report it.
