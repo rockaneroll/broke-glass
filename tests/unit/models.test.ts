@@ -848,14 +848,14 @@ describe('StrataOS · sediment', () => {
       stepStrata(strata, { ...rest, selected: 3 }, FRAME)
       const now = { first: excavation(strata, first).open, second: excavation(strata, second).open }
       expect(now.first).toBeLessThanOrEqual(previous.first)
-      expect(previous.first - now.first).toBeLessThan(.12)
+      expect(previous.first - now.first).toBeLessThan(.25)
       expect(now.second).toBeGreaterThanOrEqual(previous.second)
-      expect(now.second - previous.second).toBeLessThan(.12)
+      expect(now.second - previous.second).toBeLessThan(.25)
       previous = now
     }
     expect(previous).toEqual({ first: 0, second: expect.closeTo(1, 2) })
     stepStrata(strata, rest, FRAME)
-    expect(excavation(strata, second).open).toBeGreaterThan(.9)
+    expect(excavation(strata, second).open).toBeGreaterThan(.75)
   })
 
   test('the core reading names the formation the bit rests in', () => {

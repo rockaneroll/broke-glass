@@ -545,7 +545,7 @@ export function stepField(state: FieldState, inputs: FieldInputs, time: number, 
   select(state, inputs, true)
 
   const target = state.selected >= 0 ? 1 : 0
-  state.openVelocity += (34 * (target - state.open) - 9.5 * state.openVelocity) * seconds
+  state.openVelocity += (87 * (target - state.open) - 15.2 * state.openVelocity) * seconds
   state.open += state.openVelocity * seconds
   // Landed, or out: the last thousandth of the spring is not drawn, so the ground is not sampled again for it.
   if (Math.abs(target - state.open) < 1e-3 && Math.abs(state.openVelocity) < .01) [state.open, state.openVelocity] = [target, 0]

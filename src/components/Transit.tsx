@@ -22,11 +22,11 @@ const SAMPLES = 48
 const ORPHAN_MS = 1600
 /** How long a plate stands on the device before it leaves, when the layer already covers the specimen. */
 const STAND_MS = 110
-const DEVELOP_MS = 560
-const SCREEN_MS = 340
-const LEAVE_MS = 260
-const HOLD_MS = 220
-const SEAT_MS = 360
+const DEVELOP_MS = 265
+const SCREEN_MS = 160
+const LEAVE_MS = 120
+const HOLD_MS = 100
+const SEAT_MS = 160
 /**
  * Gain at which every hole of a plate overlaps its neighbours, so a punched plate with no paper left
  * is clear: the smallest dot, sqrt(.03) of its cell, reaches a full cell at (1 - .173) / (1.08 - .173).
@@ -299,7 +299,7 @@ export default Transit
  * A plate in flight between the index and the device: the same halftone, carried from one frame to
  * the other. Resolves when it lands; `cancel` removes it at once.
  */
-export function flyPlate(levels: readonly number[], from: DOMRect, to: DOMRect, ms = 380, radius: { from?: number; to?: number } = {}) {
+export function flyPlate(levels: readonly number[], from: DOMRect, to: DOMRect, ms = 180, radius: { from?: number; to?: number } = {}) {
   const ghost = document.createElement('canvas')
   const ratio = Math.min(2, Math.max(1, devicePixelRatio))
   ghost.className = 'plate-ghost'

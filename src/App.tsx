@@ -222,7 +222,7 @@ export default function App() {
         return
       }
       arrival.veil()
-      const flight = flyPlate(plateLevels(id), origin, target, 380, { to: screenRadius() })
+      const flight = flyPlate(plateLevels(id), origin, target, 180, { to: screenRadius() })
       inFlight.current = flight.cancel
       void (async () => {
         if (!await flight.landed || !current()) return
@@ -259,7 +259,7 @@ export default function App() {
       }
       // The plate in the index stays empty until its own halftone has flown back onto it.
       home.style.visibility = 'hidden'
-      const flight = flyPlate(plateLevels(from), origin, home.getBoundingClientRect(), 360, { from: corner })
+      const flight = flyPlate(plateLevels(from), origin, home.getBoundingClientRect(), 170, { from: corner })
       const land = () => {
         home.style.visibility = ''
         flight.cancel()

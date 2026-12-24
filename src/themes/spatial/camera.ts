@@ -9,9 +9,9 @@ export const ROOM_DEPTH = 520
 export const SLAB = { width: 208, height: 122 } as const
 export const APERTURE = { left: 14, top: 22, width: 180, height: 62 } as const
 const NEAR_MARGIN = 36
-const DIVE_SECONDS = .8
+const DIVE_SECONDS = .37
 const SURFACE_SECONDS = .62
-const ADAPT_SECONDS = .5
+const ADAPT_SECONDS = .24
 const PREVIEW_SECONDS = .7
 const PULSE_SECONDS = 1.1
 

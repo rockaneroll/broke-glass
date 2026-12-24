@@ -417,7 +417,7 @@ function move(water: Water, inputs: AeroInputs, seconds: number, still: boolean)
   // Four lifts, then the flood, each critically damped and snapped once it is within reach of its target.
   for (let at = 0; at < 10; at += 2) {
     const goal = +(at < 8 ? selected === at / 2 : selected >= 0)
-    if (!still) oscillate(orbs, at, goal, 9, 9, seconds)
+    if (!still) oscillate(orbs, at, goal, 14.6, 14.6, seconds)
     if (still || Math.abs(orbs[at] - goal) < 1e-4 && Math.abs(orbs[at + 1]) < 1e-3) {
       orbs[at] = goal
       orbs[at + 1] = 0
