@@ -1,4 +1,5 @@
 import { test as base, expect } from '@playwright/test'
+import { paradigmIds, paradigms } from '../src/data/paradigms.ts'
 import { CORE, LETTERS, SOMATA, createTissue, figure, framed } from '../src/themes/wetware/tissue.ts'
 
 const test = base.extend({
@@ -1859,6 +1860,27 @@ test('the static Pages document exposes a fetchable 1200 × 630 preview before J
   const vector = await request.get('./og-preview.svg')
   expect(vector.ok()).toBe(true)
   expect(await vector.text()).toContain('width="1200" height="630"')
+})
+
+test('without JavaScript the document names every plate in the registry, says what each is, and points at the source', async ({ browser, baseURL }) => {
+  // What a reader with scripts off sees, and what a crawler that does not run them is served.
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    await page.goto('./')
+    await expect(page.getByRole('heading', { level: 1, name: 'broke-glass' })).toBeVisible()
+    const plates = page.getByRole('listitem')
+    await expect(plates).toHaveCount(paradigmIds.length)
+    for (const [index, id] of paradigmIds.entries()) {
+      const { name, domain, summary, lineage } = paradigms[id]
+      for (const words of [name, domain, summary, lineage]) await expect(plates.nth(index)).toContainText(words)
+    }
+    await expect(page.getByRole('link', { name: 'github.com/rockaneroll/broke-glass' })).toHaveAttribute('href', 'https://github.com/rockaneroll/broke-glass')
+    // Set on the lab's own ink, not on a white page.
+    expect(await page.getByRole('main').evaluate((main) => getComputedStyle(main).backgroundColor)).toBe('rgb(11, 11, 12)')
+  } finally {
+    await context.close()
+  }
 })
 
 test('the offline shell keeps every Latin face from the first visit, so a page opened offline is set in its own type', async ({ page }) => {
